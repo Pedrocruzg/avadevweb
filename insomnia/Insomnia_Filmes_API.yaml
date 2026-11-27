@@ -1,0 +1,542 @@
+type: collection.insomnia.rest/5.0
+name: "Filmes API"
+meta:
+  id: wrk_909a422baab44ef184141920bef77f62
+  created: 1795779749424
+  modified: 1795779749424
+  description: "Coleção da API de Filmes (Trabalho Avaliativo - Etapa 01). Execute o servidor com npm start antes de testar."
+collection:
+  - name: "1 - Rotas obrigatórias (CRUD)"
+    meta:
+      id: fld_0d37789269214b41ab10b40cc173ad37
+      created: 1795779749424
+      modified: 1795779749424
+      sortKey: -1795779749424
+    children:
+      - url: "{{ _.base_url }}/filmes"
+        name: "Listar filmes"
+        meta:
+          id: req_ff439b25275a42d09a3473307f8958de
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749424
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes/1"
+        name: "Consultar filme por id"
+        meta:
+          id: req_ff1a6da823fa4bc4bbf876263035dfce
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749423
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes"
+        name: "Criar filme"
+        meta:
+          id: req_2944e39f2d2f4e6a909e2489623603d9
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749422
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "titulo": "Parasita",
+              "diretor": "Bong Joon-ho",
+              "anoLancamento": 2019,
+              "genero": "Suspense",
+              "duracao": 132
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes/1"
+        name: "Atualizar filme (PUT)"
+        meta:
+          id: req_8a3dffbf13aa4bab9dfb28e72c5fefe4
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749421
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "titulo": "Cidade de Deus",
+              "diretor": "Fernando Meirelles",
+              "anoLancamento": 2002,
+              "genero": "Drama policial",
+              "duracao": 135
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes/1"
+        name: "Atualizar parcialmente (PATCH)"
+        meta:
+          id: req_1389437ae8654902902df9374ea997d6
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749420
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "duracao": 300
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes/3"
+        name: "Excluir filme"
+        meta:
+          id: req_0f7701444bdd469fb51c491c75bef234
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749419
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: "2 - Casos de erro (validações)"
+    meta:
+      id: fld_5bbf3a8201d34a2da2a436132d1d715d
+      created: 1795779749424
+      modified: 1795779749424
+      sortKey: -1795779749423
+    children:
+      - url: "{{ _.base_url }}/filmes/abc"
+        name: "[400] Id inválido"
+        meta:
+          id: req_296bf8d2ea9e4be8915a29eb1c7b32e1
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749424
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes/999"
+        name: "[404] Filme inexistente"
+        meta:
+          id: req_c0b70ac2a0554e7f9481cbbf26f41b54
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749423
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes"
+        name: "[400] POST com campos faltando"
+        meta:
+          id: req_01e7d93eacf646798138aa50f3cb44e5
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749422
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "titulo": "Sem diretor"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes"
+        name: "[400] POST com valores inválidos"
+        meta:
+          id: req_c97abdd273e3491cbc7139da9dbf0d65
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749421
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "titulo": "",
+              "diretor": "A",
+              "anoLancamento": "1999",
+              "genero": "Ok",
+              "duracao": -3
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes"
+        name: "[400] POST com campo id"
+        meta:
+          id: req_8b8ffd02fda644d1bb1ac747c308f144
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749420
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "id": 50,
+              "titulo": "Parasita",
+              "diretor": "Bong Joon-ho",
+              "anoLancamento": 2019,
+              "genero": "Suspense",
+              "duracao": 132
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes"
+        name: "[400] POST com JSON malformado"
+        meta:
+          id: req_3cb826e7ca8046b4a6e4c6a9ef3cc47b
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749419
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {"titulo": "Quebrado",
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes"
+        name: "[409] POST duplicado"
+        meta:
+          id: req_43c5945a3ad34e40bfd0e4b09dd0b186
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749418
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "titulo": "Interestelar",
+              "diretor": "Christopher Nolan",
+              "anoLancamento": 2014,
+              "genero": "Ficção científica",
+              "duracao": 169
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes/1"
+        name: "[400] PUT incompleto"
+        meta:
+          id: req_ddf706b83ad449a4acbb248b40594b13
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749417
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "titulo": "Só o título"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes/999"
+        name: "[404] PUT inexistente"
+        meta:
+          id: req_c126f2f51af24bd8830b61e6e42ff045
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749416
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "titulo": "Cidade de Deus",
+              "diretor": "Fernando Meirelles",
+              "anoLancamento": 2002,
+              "genero": "Drama policial",
+              "duracao": 135
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes/1"
+        name: "[400] PATCH vazio"
+        meta:
+          id: req_36f57b19dfa34d8db8158bf684d59ad7
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749415
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {}
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes/1"
+        name: "[400] PATCH com valor inválido"
+        meta:
+          id: req_d5ec45df2a6e43ee975e5cc1f3f6da03
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749414
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "duracao": "longo"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes/999"
+        name: "[404] PATCH inexistente"
+        meta:
+          id: req_c3f007cb6c104dbcad113550c886c944
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749413
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "duracao": 100
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/filmes/999"
+        name: "[404] DELETE inexistente"
+        meta:
+          id: req_fe55431801ef4a5cbfb5b04e54103913
+          created: 1795779749424
+          modified: 1795779749424
+          isPrivate: false
+          sortKey: -1795779749412
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_fd07d82ffd4a4b54b1fa3a105b907427
+    created: 1795779749424
+    modified: 1795779749424
+environments:
+  name: Base Environment
+  meta:
+    id: env_17b41264fecc4abf90ca3006e539fd09
+    created: 1795779749424
+    modified: 1795779749424
+    isPrivate: false
+  data:
+    base_url: "http://localhost:3000"
